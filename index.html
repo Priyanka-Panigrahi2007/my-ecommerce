@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}ShopEasy - Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="hero-eyebrow">The Collection</p>
+    <h1 class="hero-title">Objects of<br>Considered Taste</h1>
+    <p class="hero-subtitle">Curated pieces across electronics, apparel, and home &mdash; each selected, none mass-marketed.</p>
+</section>
+
+<div class="page-container">
+
+    <!-- ===== FILTER SIDEBAR ===== -->
+    <aside class="filters">
+        <h3>Filters</h3>
+
+        <div class="filter-group">
+            <label for="search-input">Search</label>
+            <input type="text" id="search-input" placeholder="Product dhoondein..." value="{{ search }}">
+        </div>
+
+        <div class="filter-group">
+            <label for="category-select">Category</label>
+            <select id="category-select">
+                <option value="">Sabhi Categories</option>
+                {% for cat in categories %}
+                    <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Price Range (Rs.)</label>
+            <div class="price-range-inputs">
+                <input type="number" id="min-price" placeholder="Min" value="{{ min_price or '' }}">
+                <input type="number" id="max-price" placeholder="Max" value="{{ max_price or '' }}">
+            </div>
+        </div>
+
+        <button id="apply-filters" class="btn-primary full-width">Apply Filters</button>
+        <button id="clear-filters" class="btn-outline full-width">Clear</button>
+    </aside>
+
+    <!-- ===== PRODUCT GRID ===== -->
+    <section class="product-section">
+        <h2>Saare Products</h2>
+        <div id="product-grid" class="product-grid">
+            {% include "_product_grid.html" %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Homepage-specific JS initialize karo (search/filter listeners script.js me defined hain)
+    initHomepageFilters();
+</script>
+{% endblock %}

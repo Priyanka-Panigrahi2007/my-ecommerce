@@ -1,0 +1,34 @@
+{% if cart_items %}
+<table class="cart-table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="cart-table-body">
+        {% for item in cart_items %}
+        <tr data-id="{{ item.id }}">
+            <td class="cart-product-cell">
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+                <span>{{ item.name }}</span>
+            </td>
+            <td>Rs. {{ item.price }}</td>
+            <td>
+                <input type="number" class="cart-qty-input" data-id="{{ item.id }}" value="{{ item.quantity }}" min="1">
+            </td>
+            <td class="item-subtotal">Rs. {{ item.subtotal }}</td>
+            <td><button class="remove-item-btn" data-id="{{ item.id }}">&times;</button></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="cart-total">
+    <strong>Total: Rs. <span id="cart-total-amount">{{ total }}</span></strong>
+</div>
+{% else %}
+<p class="empty-message">Aapka cart khali hai. <a href="{{ url_for('index') }}">Shopping shuru karein</a></p>
+{% endif %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Checkout - ShopEasy{% endblock %}
+
+{% block content %}
+<div class="checkout-container">
+    <div class="checkout-form-section">
+        <h2>Checkout</h2>
+        <form method="POST" class="checkout-form">
+            <h3>Shipping Details</h3>
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" name="full_name" required>
+
+            <label for="address">Address</label>
+            <textarea id="address" name="address" required></textarea>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+
+            <h3>Payment (Dummy - koi real charge nahi hoga)</h3>
+            <label for="payment_method">Payment Method</label>
+            <select id="payment_method" name="payment_method" required>
+                <option value="Credit/Debit Card">Credit / Debit Card</option>
+                <option value="UPI">UPI</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+
+            <div id="card-fields">
+                <label for="card_number">Card Number</label>
+                <input type="text" id="card_number" name="card_number" maxlength="16" placeholder="4111111111111111">
+            </div>
+
+            <button type="submit" class="btn-primary full-width">Place Order (Rs. {{ total }})</button>
+        </form>
+    </div>
+
+    <div class="checkout-summary-section">
+        <h3>Order Summary</h3>
+        {% for item in cart_items %}
+        <div class="summary-row">
+            <span>{{ item.name }} x {{ item.quantity }}</span>
+            <span>Rs. {{ item.subtotal }}</span>
+        </div>
+        {% endfor %}
+        <hr>
+        <div class="summary-row summary-total">
+            <span>Total</span>
+            <span>Rs. {{ total }}</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

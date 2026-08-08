@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - ShopEasy{% endblock %}
+
+{% block content %}
+<div class="product-detail-container">
+    <div class="product-detail-image">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+    </div>
+
+    <div class="product-detail-info">
+        <span class="product-category">{{ product.category }}</span>
+        <h1>{{ product.name }}</h1>
+        <p class="product-detail-price">Rs. {{ product.price }}</p>
+        <p class="product-detail-description">{{ product.description }}</p>
+        <p class="stock-info">
+            {% if product.stock > 0 %}
+                <span class="in-stock">In Stock ({{ product.stock }} available)</span>
+            {% else %}
+                <span class="out-of-stock">Out of Stock</span>
+            {% endif %}
+        </p>
+
+        <div class="qty-selector">
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" value="1" min="1" max="{{ product.stock }}">
+        </div>
+
+        <button class="btn-primary add-to-cart-btn" data-id="{{ product.id }}" {% if product.stock == 0 %}disabled{% endif %}>
+            Add to Cart
+        </button>
+        <a href="{{ url_for('index') }}" class="btn-outline">Back to Products</a>
+    </div>
+</div>
+{% endblock %}

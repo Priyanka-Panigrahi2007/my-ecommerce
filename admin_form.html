@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Product - ShopEasy{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>{{ action }} Product</h2>
+    <form method="POST" class="auth-form">
+        <label for="name">Product Name</label>
+        <input type="text" id="name" name="name" value="{{ product.name if product else '' }}" required>
+
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" value="{{ product.category if product else '' }}" required>
+
+        <label for="price">Price (Rs.)</label>
+        <input type="number" id="price" name="price" value="{{ product.price if product else '' }}" required min="1">
+
+        <label for="stock">Stock Quantity</label>
+        <input type="number" id="stock" name="stock" value="{{ product.stock if product else 0 }}" required min="0">
+
+        <label for="image">Image URL</label>
+        <input type="text" id="image" name="image" value="{{ product.image if product else '' }}" placeholder="https://...">
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required>{{ product.description if product else '' }}</textarea>
+
+        <button type="submit" class="btn-primary full-width">{{ action }} Product</button>
+    </form>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn-outline full-width" style="text-align:center; display:block; margin-top:10px;">Cancel</a>
+</div>
+{% endblock %}

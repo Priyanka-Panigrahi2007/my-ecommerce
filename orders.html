@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Mere Orders - ShopEasy{% endblock %}
+
+{% block content %}
+<div class="orders-container">
+    <h2>My Orders</h2>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <span><strong>Order #{{ order.id }}</strong></span>
+                <span>{{ order.date }}</span>
+                <span class="order-status">{{ order.status }}</span>
+            </div>
+            <div class="order-items">
+                {% for item in order.items %}
+                <div class="summary-row">
+                    <span>{{ item.name }} x {{ item.quantity }}</span>
+                    <span>Rs. {{ item.subtotal }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="order-footer">
+                <span>Shipping: {{ order.shipping.full_name }}, {{ order.shipping.address }}</span>
+                <span>Payment: {{ order.payment_method }}</span>
+                <strong>Total: Rs. {{ order.total }}</strong>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty-message">Abhi tak koi order nahi kiya. <a href="{{ url_for('index') }}">Shopping shuru karein</a></p>
+    {% endif %}
+</div>
+{% endblock %}
